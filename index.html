@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrahim Hamouda — AI Automation Engineer &amp; Python Developer</title>
+  <meta name="description" content="I Build Autonomous AI Agents & n8n Workflows That Eliminate Manual Work. Enterprise RAG knowledge bases, Telegram AI agents, and business process automation." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            card: '#111827',
+            emeraldAccent: '#10B981',
+            cyanAccent: '#06B6D4',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'flow-dash': 'flowDash 1.8s linear infinite',
+          },
+          keyframes: {
+            flowDash: {
+              '0%': { strokeDashoffset: '24' },
+              '100%': { strokeDashoffset: '0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #090D16;
+      --bg-card: #111827;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-emerald: #10B981;
+      --accent-cyan: #06B6D4;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Elevated Glass Card System */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(16, 185, 129, 0.38);
+      box-shadow: 0 18px 40px -15px rgba(16, 185, 129, 0.14), 0 0 0 1px rgba(6, 182, 212, 0.12);
+      transform: translateY(-3px);
+    }
+
+    /* Custom Range Sliders for ROI Calculator */
+    input[type="range"].cyber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].cyber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #06B6D4);
+      border: 3px solid #090D16;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].cyber-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #06B6D4);
+      border: 3px solid #090D16;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
+      cursor: pointer;
+    }
+
+    /* Node Active Glow */
+    .pipeline-node-active {
+      border-color: #10B981 !important;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.08);
+      background: rgba(16, 185, 129, 0.08) !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10B981;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- =====================================================================
+       1. STICKY GLASS NAVBAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#090D16]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center group-hover:border-emerald-400 transition-colors">
+          <i data-lucide="workflow" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <span id="nav-brand" class="font-mono font-bold text-lg sm:text-xl tracking-tight text-white">
+          Ibrahim<span class="text-emerald-400">.ai</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#roi-calculator" class="hover:text-emerald-400 transition-colors">ROI Calculator</a>
+        <a href="#capabilities" class="hover:text-emerald-400 transition-colors">Capabilities</a>
+        <a href="#process" class="hover:text-emerald-400 transition-colors">Process</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a id="nav-cta" href="https://wa.me/201201135382" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-500/20 transition-all">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>Book an Automation</span>
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-gray-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#090D16]/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-emerald-400">Projects</a>
+      <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-emerald-400">ROI Calculator</a>
+      <a href="#capabilities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-emerald-400">Capabilities</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-emerald-400">Process</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-emerald-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (Interactive Dot-Matrix Canvas + Live Pipeline Widget)
+       ===================================================================== -->
+  <section id="hero" class="relative overflow-hidden border-b border-white/[0.08]">
+    <!-- Interactive n8n-style Dot Matrix Canvas -->
+    <canvas id="dot-matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Radial Glows -->
+    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Copy & Conversion CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs sm:text-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span id="hero-status">Available for Freelance &amp; Agency Projects</span>
+          </div>
+
+          <!-- Role Eyebrow -->
+          <div class="font-mono text-xs sm:text-sm uppercase tracking-widest text-cyan-400">
+            <span id="hero-role">Ibrahim Hamouda • AI Automation Engineer &amp; Python Developer</span>
+          </div>
+
+          <!-- Primary Headline -->
+          <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.12]">
+            I Build Autonomous AI Agents &amp; n8n Workflows That Eliminate Manual Work.
+          </h1>
+
+          <!-- Subheadline -->
+          <p id="hero-subheadline" class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
+            I engineer production-grade AI agents, self-syncing RAG knowledge bases, and resilient API automations that eliminate operational bottlenecks and save businesses <span class="text-emerald-400 font-semibold">20+ hours/week</span>.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a id="hero-primary-cta" href="https://wa.me/201201135382" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110 shadow-xl shadow-emerald-500/20 transition-all">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <a href="#projects"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl font-semibold text-sm sm:text-base glass-card text-white hover:border-cyan-400/50 hover:text-cyan-300 transition-all">
+              <i data-lucide="layers" class="w-5 h-5 text-cyan-400"></i>
+              <span>Explore Workflows</span>
+            </a>
+          </div>
+
+          <!-- Engineering Trust Metrics Bar -->
+          <div id="hero-metrics" class="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] max-w-xl">
+            <!-- Populated dynamically from PORTFOLIO_DATA -->
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Live Automation Pipeline Widget -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 shadow-2xl relative">
+            <!-- Top Window Bar -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08]">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-xs text-gray-400">n8n_autonomous_agent.json</span>
+              </div>
+              <button id="simulate-run-btn" type="button"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition-all cursor-pointer">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                <span>Simulate Run</span>
+              </button>
+            </div>
+
+            <!-- Pipeline Nodes Container -->
+            <div id="pipeline-nodes-container" class="space-y-3 relative">
+              <!-- Populated dynamically from PORTFOLIO_DATA.hero.pipelineNodes -->
+            </div>
+
+            <!-- Live Node Telemetry Inspector Panel -->
+            <div class="mt-5 rounded-xl bg-[#090D16]/90 border border-white/[0.08] p-4 font-mono text-xs">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="flex items-center gap-1.5">
+                  <span id="telemetry-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="telemetry-title">NODE TELEMETRY • TRIGGER</span>
+                </span>
+                <span id="telemetry-latency" class="text-cyan-400">18ms</span>
+              </div>
+              <pre id="telemetry-json" class="text-emerald-300/95 overflow-x-auto leading-relaxed text-[11px] sm:text-xs whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. INTERACTIVE CASE STUDIES / PROJECTS GRID
+       ===================================================================== -->
+  <section id="projects" class="py-20 sm:py-28 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">
+            // PRODUCTION ARCHITECTURES
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Featured AI &amp; n8n Case Studies
+          </h2>
+          <p class="text-gray-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Click any workflow card to inspect the node-by-node n8n blueprint, production guardrails, and verified business impact.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="project-filters" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Populated dynamically from PORTFOLIO_DATA.projects -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. INTERACTIVE ROI / TIME-SAVED CALCULATOR
+       ===================================================================== -->
+  <section id="roi-calculator" class="py-20 sm:py-28 border-b border-white/[0.08] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <!-- Left Controls -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">
+                // AUTOMATION IMPACT ESTIMATOR
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                Calculate Your Automation ROI
+              </h2>
+              <p class="text-gray-400 mt-2 text-sm sm:text-base">
+                Adjust your team's repetitive workload below to estimate monthly hours reclaimed and operational cost savings (based on an 80% autonomous delegation benchmark).
+              </p>
+            </div>
+
+            <!-- Slider 1: Weekly Repetitive Hours -->
+            <div class="space-y-3 bg-[#090D16]/70 p-5 rounded-2xl border border-white/[0.06]">
+              <div class="flex justify-between items-center">
+                <label for="hours-slider" class="text-sm font-medium text-gray-200">
+                  Weekly Hours Spent on Repetitive Tasks
+                </label>
+                <span id="hours-value" class="font-mono text-lg font-bold text-emerald-400">25 hrs/wk</span>
+              </div>
+              <input id="hours-slider" type="range" min="5" max="120" step="5" value="25" class="cyber-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-gray-500">
+                <span>5 hrs/wk</span>
+                <span>60 hrs/wk</span>
+                <span>120 hrs/wk</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Average Hourly Operational Cost -->
+            <div class="space-y-3 bg-[#090D16]/70 p-5 rounded-2xl border border-white/[0.06]">
+              <div class="flex justify-between items-center">
+                <label for="rate-slider" class="text-sm font-medium text-gray-200">
+                  Average Hourly Labor / Ops Cost
+                </label>
+                <span id="rate-value" class="font-mono text-lg font-bold text-cyan-400">$35 / hr</span>
+              </div>
+              <input id="rate-slider" type="range" min="15" max="150" step="5" value="35" class="cyber-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-gray-500">
+                <span>$15/hr</span>
+                <span>$80/hr</span>
+                <span>$150/hr</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Output Telemetry Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-[#090D16] border border-emerald-500/30 p-6 sm:p-8 shadow-2xl space-y-6">
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-gray-400">Projected Automation Yield</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold">
+                  ~80% Manual Load Eliminated
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                  <div class="text-xs font-mono text-gray-400 uppercase">Monthly Hours Saved</div>
+                  <div id="roi-monthly-hours" class="text-3xl sm:text-4xl font-extrabold text-white font-mono mt-1">
+                    86 hrs
+                  </div>
+                  <div class="text-xs text-emerald-400 mt-1">Reclaimed for high-leverage work</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                  <div class="text-xs font-mono text-gray-400 uppercase">Monthly Cost Saved</div>
+                  <div id="roi-monthly-savings" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono mt-1">
+                    $3,010
+                  </div>
+                  <div class="text-xs text-cyan-400 mt-1">Direct operational reduction</div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-mono text-gray-300 uppercase">Estimated Annual Savings</div>
+                  <div id="roi-annual-savings" class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-0.5">
+                    $36,120 / yr
+                  </div>
+                </div>
+                <i data-lucide="trending-up" class="w-8 h-8 text-emerald-400"></i>
+              </div>
+
+              <a id="roi-whatsapp-cta" href="https://wa.me/201201135382" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110 transition-all shadow-lg shadow-emerald-500/20">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span>Automate These Hours — Book Free Audit</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. TECH STACK & CAPABILITIES BENTO GRID
+       ===================================================================== -->
+  <section id="capabilities" class="py-20 sm:py-28 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">
+          // TECHNICAL ARSENAL
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Tech Stack &amp; Engineering Capabilities
+        </h2>
+        <p class="text-gray-400 mt-2 text-sm sm:text-base">
+          Combining visual workflow orchestration with custom Python microservices, vector databases, and deterministic LLM guardrails.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div id="capabilities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically from PORTFOLIO_DATA.capabilities -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. 3-STEP CLIENT PROCESS
+       ===================================================================== -->
+  <section id="process" class="py-20 sm:py-28 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">
+          // EXECUTION FRAMEWORK
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          From Bottleneck to Autonomous System
+        </h2>
+        <p class="text-gray-400 mt-3 text-sm sm:text-base">
+          A transparent, engineering-first delivery pipeline designed for zero downtime and complete team ownership.
+        </p>
+      </div>
+
+      <div id="process-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Populated dynamically from PORTFOLIO_DATA.process -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CONTACT SECTION & FOOTER
+       ===================================================================== -->
+  <section id="contact" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>DIRECT CHANNELS</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Ready to Eliminate Repetitive Operations?
+        </h2>
+        <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+          Send a message with your current workflow bottleneck or book a quick discovery chat. I typically respond within 2 hours.
+        </p>
+
+        <!-- Direct Clickable Contact Cards -->
+        <div id="contact-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 text-left">
+          <!-- Populated dynamically from PORTFOLIO_DATA.contact -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Engineering Footer -->
+  <footer class="border-t border-white/[0.08] py-8 bg-[#070A11]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
+      <div class="flex items-center gap-2">
+        <span class="text-emerald-400 font-bold">Ibrahim.ai</span>
+        <span>•</span>
+        <span id="footer-copy">© 2026 Ibrahim Hamouda. All rights reserved.</span>
+      </div>
+      <div>
+        Built with Vanilla JS + Tailwind • Zero Bloat Architecture
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Quick-Chat Button -->
+  <a id="floating-whatsapp" href="https://wa.me/201201135382" target="_blank" rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-40 group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-emerald-500 text-slate-950 font-semibold text-sm shadow-2xl shadow-emerald-500/30 hover:bg-emerald-400 hover:scale-105 transition-all">
+    <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- Toast Notification Banner (Replaces alert() for copy feedback) -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 border border-emerald-500/40 text-emerald-300 font-mono text-xs shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- =====================================================================
+       CASE STUDY MODAL (With n8n Blueprint Preview & Lightbox Trigger)
+       ===================================================================== -->
+  <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-[#0D1320] border border-white/15 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-[#111827]">
+        <div class="flex items-center gap-3">
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold">
+            RAG Systems
+          </span>
+          <span class="font-mono text-xs text-gray-400 hidden sm:inline">// WORKFLOW CASE STUDY</span>
+        </div>
+        <button id="close-modal-btn" aria-label="Close Modal"
+                class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <!-- Populated dynamically when a project card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FULLSCREEN WORKFLOW BLUEPRINT LIGHTBOX
+       ===================================================================== -->
+  <div id="blueprint-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-xl">
+    <button id="close-lightbox-btn" aria-label="Close Lightbox"
+            class="absolute top-5 right-5 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs border border-white/15 cursor-pointer">
+      <i data-lucide="minimize-2" class="w-4 h-4"></i>
+      <span>Close Zoom</span>
+    </button>
+    <div id="lightbox-content" class="w-full max-w-6xl">
+      <!-- Populated dynamically with interactive SVG/blueprint diagram -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CENTRALIZED CONFIGURATION & APPLICATION LOGIC (data.js architecture)
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED PORTFOLIO DATA STORE (`data.js` Architecture)
+     * =========================================================================
+     * Edit this single `PORTFOLIO_DATA` object to update all personal info,
+     * contact links, hero telemetry, project case studies, capabilities, and
+     * client process steps across the entire website.
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        brand: "Ibrahim.ai",
+        name: "Ibrahim Hamouda",
+        role: "AI Automation Engineer & Python Developer",
+        statusBadge: "Available for Freelance & Agency Projects",
+        headline: "I Build Autonomous AI Agents & n8n Workflows That Eliminate Manual Work.",
+        subheadline: "I engineer production-grade AI agents, self-syncing RAG knowledge bases, and resilient API automations that eliminate operational bottlenecks and save businesses 20+ hours/week.",
+        whatsappNumber: "01201135382",
+        whatsappUrl: "https://wa.me/201201135382",
+        linkedinUrl: "https://www.linkedin.com/in/ibrahimhamoudaa/",
+        email: "ibrahimhamouda175@gmail.com"
+      },
+
+      heroMetrics: [
+        { value: "20+ hrs", label: "Saved Weekly / Client" },
+        { value: "99.9%", label: "Workflow Uptime" },
+        { value: "0", label: "Hallucination Guardrails" }
+      ],
+
+      // Interactive Live Pipeline Nodes in the Hero Section
+      pipelineNodes: [
+        {
+          id: "trigger",
+          step: "01",
+          name: "Webhook / Telegram Trigger",
+          subtitle: "Event Listener & Payload Filter",
+          icon: "zap",
+          accent: "emerald",
+          latency: "14ms",
+          telemetry: {
+            node: "Trigger.InboundEvent",
+            status: "200 OK",
+            filter: "message.type === 'text'",
+            payload: { user_id: "tg_849201", intent: "pending_classification" }
+          }
+        },
+        {
+          id: "llm",
+          step: "02",
+          name: "LLM Reasoning & Intent Router",
+          subtitle: "Structured JSON Schema Output",
+          icon: "cpu",
+          accent: "cyan",
+          latency: "420ms",
+          telemetry: {
+            node: "Agent.IntentClassifier",
+            model: "gemini-2.5-pro / openrouter",
+            confidence: 0.984,
+            route: "EXECUTE_RAG_AND_TOOL_CALL"
+          }
+        },
+        {
+          id: "vectordb",
+          step: "03",
+          name: "Vector DB & Postgres Memory",
+          subtitle: "Supabase pgvector + Session Context",
+          icon: "database",
+          accent: "emerald",
+          latency: "38ms",
+          telemetry: {
+            node: "Supabase.VectorMatch",
+            index: "pgvector_cosine_ops",
+            top_k_chunks: 4,
+            memory_window: "last_12_messages"
+          }
+        },
+        {
+          id: "action",
+          step: "04",
+          name: "Autonomous Tool Execution",
+          subtitle: "CRM Sync, Calendar Booking & Alerts",
+          icon: "check-circle-2",
+          accent: "cyan",
+          latency: "95ms",
+          telemetry: {
+            node: "Action.DispatchPipeline",
+            crm_sync: "SUCCESS",
+            calendar_slot: "CONFIRMED",
+            error_handler: "ARMED"
+          }
+        }
+      ],
+
+      // Filter Categories for Case Studies
+      projectCategories: ["All", "AI Agents", "RAG Systems", "Sales & Ops"],
+
+      // Detailed Project Case Studies
+      projects: [
+        {
+          id: "enterprise-rag-kb",
+          title: "Enterprise RAG Knowledge Base & AI Assistant",
+          category: "RAG Systems",
+          impactMetric: "Zero Duplicate Vectors • Instant Doc Sync",
+          summary: "Production-ready Retrieval-Augmented Generation pipeline that auto-syncs company documents from Google Drive into a vector database with zero duplicate data or hallucinations.",
+          stack: ["n8n", "Supabase (pgvector)", "Google Gemini", "Google Drive API", "PostgreSQL"],
+          challenge: "Teams constantly update SOPs, pricing sheets, and technical PDFs in Google Drive. Standard RAG pipelines either fail to detect file edits or re-insert duplicate chunks—causing outdated, conflicting AI answers and eroding user trust.",
+          architecture: [
+            "Dual Google Drive Triggers (`fileCreated` & `fileUpdated`) watching target knowledge folders in real time.",
+            "Pre-indexing Cleanup Node: Queries Supabase by `file_id` and purges all stale vector embeddings before re-ingesting updated files.",
+            "MIME-Type Switch Router: Dynamically routes PDF, CSV, and Google Docs into specialized text extractors and recursive token chunkers.",
+            "Embedding & Upsert: Generates high-dimensional embeddings via Google Gemini and stores metadata-tagged vectors in Supabase `pgvector`.",
+            "Conversational Retrieval Agent: Uses persistent PostgreSQL chat memory and strict system grounding to answer strictly from verified context."
+          ],
+          safeguards: [
+            "Idempotent `file_id` vector deletion prevents duplicate or zombie knowledge chunks.",
+            "Dedicated global Error Handling workflow captures failed parses and alerts admins immediately.",
+            "Strict grounding prompt instructs the LLM to cite source documents or decline when context is missing."
+          ],
+          impact: "Eliminated 100% of manual knowledge-base re-uploads and cut internal SOP lookup time from 15 minutes to under 5 seconds.",
+          blueprintNodes: [
+            { label: "Drive Trigger\n(Created / Updated)", type: "trigger" },
+            { label: "Delete Old Vectors\n(by file_id)", type: "guard" },
+            { label: "MIME Switch\n(PDF / CSV / Docs)", type: "router" },
+            { label: "Gemini Embeddings\n& Chunking", type: "ai" },
+            { label: "Supabase pgvector\n+ Postgres Memory", type: "db" }
+          ]
+        },
+        {
+          id: "restaurant-ordering-agent",
+          title: "Autonomous AI Restaurant Ordering & Support Agent",
+          category: "AI Agents",
+          impactMetric: "24/7 Automated Orders • 0 Cross-User Leaks",
+          summary: "24/7 Telegram AI agent that classifies customer intent, answers menu questions via RAG, takes validated food orders, and alerts kitchen staff in real time.",
+          stack: ["n8n", "Telegram Bot API", "LLM Intent Router", "Supabase RAG", "Google Sheets"],
+          challenge: "High-volume restaurants lose orders during peak hours due to missed phone calls and slow manual chat replies, while unstructured chatbots risk mixing up customer orders or hallucinating unavailable menu items.",
+          architecture: [
+            "Inbound Message Filter: Drops stickers, voice notes, and unsupported media with a polite prompt before wasting LLM tokens.",
+            "Structured Output Intent Router: Classifies every message into `ORDER_MANAGEMENT`, `MENU_RAG_FAQ`, or `GENERAL_INQUIRY`.",
+            "Supabase Menu RAG: Answers ingredient, allergen, and pricing questions using live menu data.",
+            "User-Isolated Order Tools: Executes `read`, `write`, and `cancel` operations in Google Sheets strictly scoped by `telegram_user_id`.",
+            "Real-Time Kitchen Dispatch: Formats confirmed orders and pushes instant notifications to the kitchen/staff channel."
+          ],
+          safeguards: [
+            "Row-level `telegram_user_id` locking ensures customers can only view or cancel their own active orders.",
+            "JSON schema validation enforces item names, quantities, and delivery details before order confirmation.",
+            "Non-text payload guard prevents workflow crashes on unexpected Telegram media."
+          ],
+          impact: "Automated 85%+ of incoming customer chats 24/7, eliminated order transcription errors, and freed front-of-house staff during rush hours.",
+          blueprintNodes: [
+            { label: "Telegram Trigger\n& Media Filter", type: "trigger" },
+            { label: "Structured LLM\nIntent Router", type: "ai" },
+            { label: "Supabase Menu\nRAG Lookup", type: "db" },
+            { label: "User-Locked Sheet\n(Read/Write/Cancel)", type: "guard" },
+            { label: "Kitchen Staff\nInstant Dispatch", type: "action" }
+          ]
+        },
+        {
+          id: "lead-qual-booking-agent",
+          title: "AI Lead Qualification & Calendar Booking Agent",
+          category: "Sales & Ops",
+          impactMetric: "<30s Lead Response • Auto-Calendar Sync",
+          summary: "Automated inbound sales assistant on Telegram that qualifies prospects, logs leads to CRM, checks live calendar availability, and books appointments automatically.",
+          stack: ["n8n", "OpenRouter LLMs", "Google Calendar API", "Google Sheets", "Telegram"],
+          challenge: "Inbound leads go cold within minutes if sales reps are busy. Manually qualifying prospects, logging CRM rows, and coordinating back-and-forth calendar times wastes hours every week.",
+          architecture: [
+            "Input Validation & Conversational Memory: Filters invalid inputs and maintains multi-turn discovery context per prospect.",
+            "Autonomous Qualification Engine (OpenRouter): Extracts budget, timeline, and service needs naturally through dialogue.",
+            "Automated CRM Capture (`sheet_save_lead`): Writes structured lead profiles directly into the sales tracking sheet.",
+            "Live Calendar Orchestration: Calls `check_calendar_availability` to fetch open slots and `book_appointment` to lock in meetings.",
+            "Instant Sales Escalation (`notify_sales_team`): Pings human closers with a complete qualification summary upon booking."
+          ],
+          safeguards: [
+            "Double-booking protection verifies live Google Calendar free/busy status immediately prior to committing an event.",
+            "Fallback routing escalates VIP or complex enterprise inquiries directly to a human rep.",
+            "Rate-limiting and input sanitization protect LLM endpoints from spam loops."
+          ],
+          impact: "Reduced lead response time from hours to under 10 seconds and increased qualified discovery call bookings without adding SDR headcount.",
+          blueprintNodes: [
+            { label: "Telegram Inbound\n& Input Guard", type: "trigger" },
+            { label: "OpenRouter Agent\n+ Chat Memory", type: "ai" },
+            { label: "CRM Lead Sync\n(sheet_save_lead)", type: "action" },
+            { label: "Google Calendar\nCheck & Book", type: "db" },
+            { label: "Sales Team Alert\n(notify_sales_team)", type: "guard" }
+          ]
+        }
+      ],
+
+      // Tech Stack & Capabilities Bento Grid
+      capabilities: [
+        {
+          title: "Workflow Orchestration",
+          subtitle: "Event-driven pipelines, webhooks & resilient error recovery",
+          icon: "git-branch",
+          accent: "emerald",
+          items: ["n8n (Self-Hosted & Cloud)", "Webhooks & Event Triggers", "REST & GraphQL APIs", "Custom Error Workflows", "Cron & Queue Workers"]
+        },
+        {
+          title: "AI & LLMs",
+          subtitle: "Deterministic agents, structured outputs & hallucination control",
+          icon: "brain-circuit",
+          accent: "cyan",
+          items: ["OpenRouter Multi-Model", "Google Gemini 2.5", "OpenAI GPT-4o / o3", "Structured JSON Outputs", "Prompt & Guardrail Engineering"]
+        },
+        {
+          title: "Databases & Memory",
+          subtitle: "High-speed semantic search & persistent conversational state",
+          icon: "database",
+          accent: "emerald",
+          items: ["Supabase", "PostgreSQL", "pgvector", "Pinecone", "Persistent Chat Memory"]
+        },
+        {
+          title: "Backend & DevOps",
+          subtitle: "Custom Python microservices & containerized deployment",
+          icon: "terminal",
+          accent: "cyan",
+          items: ["Python 3", "FastAPI", "Docker & Compose", "Linux VPS Administration", "Git & CI/CD Pipelines"]
+        }
+      ],
+
+      // 3-Step Client Process
+      process: [
+        {
+          step: "01",
+          title: "Workflow Audit",
+          description: "We map your current manual bottlenecks, identify high-ROI automation targets, and define clear technical KPIs and data security rules.",
+          deliverable: "Architecture Blueprint & ROI Estimate",
+          icon: "search-check"
+        },
+        {
+          step: "02",
+          title: "Custom Build & Guardrails",
+          description: "I engineer your n8n workflows, RAG vector pipelines, and Python integrations—complete with input filters, fallback routing, and error alerts.",
+          deliverable: "Production-Tested AI System",
+          icon: "cpu"
+        },
+        {
+          step: "03",
+          title: "Deployment & SOP Handover",
+          description: "Your workflows are deployed on your infrastructure with full documentation, video walkthroughs, and team SOPs so you own 100% of the stack.",
+          deliverable: "Live System + Full Documentation",
+          icon: "rocket"
+        }
+      ],
+
+      // Contact Cards
+      contact: [
+        {
+          platform: "WhatsApp",
+          handle: "01201135382",
+          actionLabel: "Start Instant Chat",
+          href: "https://wa.me/201201135382",
+          icon: "message-circle",
+          accent: "emerald",
+          external: true
+        },
+        {
+          platform: "LinkedIn",
+          handle: "in/ibrahimhamoudaa",
+          actionLabel: "Connect on LinkedIn",
+          href: "https://www.linkedin.com/in/ibrahimhamoudaa/",
+          icon: "linkedin",
+          accent: "cyan",
+          external: true
+        },
+        {
+          platform: "Email",
+          handle: "ibrahimhamouda175@gmail.com",
+          actionLabel: "Click to Copy Email",
+          href: "mailto:ibrahimhamouda175@gmail.com",
+          icon: "mail",
+          accent: "emerald",
+          copyValue: "ibrahimhamouda175@gmail.com",
+          external: false
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * UI RENDERING ENGINE (Dynamically hydrates DOM from PORTFOLIO_DATA)
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      hydrateProfile();
+      renderHeroMetrics();
+      initLivePipelineWidget();
+      renderProjectFilters();
+      renderProjectsGrid("All");
+      initRoiCalculator();
+      renderCapabilities();
+      renderProcess();
+      renderContactCards();
+      initDotMatrixCanvas();
+      initMobileMenu();
+      initModalAndLightboxEvents();
+
+      // Initialize Lucide icons across all dynamically injected nodes
+      lucide.createIcons();
+    });
+
+    function hydrateProfile() {
+      const { profile } = PORTFOLIO_DATA;
+      document.getElementById("hero-status").textContent = profile.statusBadge;
+      document.getElementById("hero-role").textContent = `${profile.name} • ${profile.role}`;
+      document.getElementById("hero-headline").textContent = profile.headline;
+      document.getElementById("nav-cta").href = profile.whatsappUrl;
+      document.getElementById("hero-primary-cta").href = profile.whatsappUrl;
+      document.getElementById("floating-whatsapp").href = profile.whatsappUrl;
+    }
+
+    function renderHeroMetrics() {
+      const container = document.getElementById("hero-metrics");
+      container.innerHTML = PORTFOLIO_DATA.heroMetrics.map(m => `
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-bold text-white">${m.value}</div>
+          <div class="text-xs text-gray-400 mt-0.5">${m.label}</div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * Interactive Live Automation Pipeline Widget in Hero
+     */
+    let activeNodeIndex = 0;
+    let simulationInterval = null;
+
+    function initLivePipelineWidget() {
+      const container = document.getElementById("pipeline-nodes-container");
+      const nodes = PORTFOLIO_DATA.pipelineNodes;
+
+      container.innerHTML = nodes.map((node, idx) => `
+        <div class="relative">
+          <button type="button" data-node-idx="${idx}"
+                  class="pipeline-node-btn w-full text-left p-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:border-emerald-500/40 transition-all flex items-center justify-between gap-3 cursor-pointer ${idx === 0 ? 'pipeline-node-active' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center ${node.accent === 'emerald' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'}">
+                <i data-lucide="${node.icon}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] text-gray-500">${node.step}</span>
+                  <span class="font-semibold text-sm text-white truncate">${node.name}</span>
+                </div>
+                <div class="text-xs text-gray-400 truncate">${node.subtitle}</div>
+              </div>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300 flex-shrink-0">
+              ${node.latency}
+            </span>
+          </button>
+          ${idx < nodes.length - 1 ? `
+            <div class="flex justify-center my-1">
+              <div class="w-0.5 h-3 bg-gradient-to-b from-emerald-500/60 to-cyan-500/60"></div>
+            </div>
+          ` : ''}
+        </div>
+      `).join("");
+
+      // Click listener for manual node inspection
+      container.querySelectorAll(".pipeline-node-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (simulationInterval) {
+            clearInterval(simulationInterval);
+            simulationInterval = null;
+          }
+          selectPipelineNode(Number(btn.dataset.nodeIdx));
+        });
+      });
+
+      // Simulate Run button
+      document.getElementById("simulate-run-btn").addEventListener("click", () => {
+        if (simulationInterval) clearInterval(simulationInterval);
+        let step = 0;
+        selectPipelineNode(step);
+        simulationInterval = setInterval(() => {
+          step++;
+          if (step >= nodes.length) {
+            clearInterval(simulationInterval);
+            simulationInterval = null;
+            return;
+          }
+          selectPipelineNode(step);
+        }, 650);
+      });
+
+      selectPipelineNode(0);
+    }
+
+    function selectPipelineNode(index) {
+      activeNodeIndex = index;
+      const node = PORTFOLIO_DATA.pipelineNodes[index];
+      document.querySelectorAll(".pipeline-node-btn").forEach((el, idx) => {
+        el.classList.toggle("pipeline-node-active", idx === index);
+      });
+
+      document.getElementById("telemetry-title").textContent = `NODE TELEMETRY • ${node.name.toUpperCase()}`;
+      document.getElementById("telemetry-latency").textContent = `Latency: ${node.latency}`;
+      document.getElementById("telemetry-json").textContent = JSON.stringify(node.telemetry, null, 2);
+    }
+
+    /**
+     * Projects Filter Tabs & Grid Rendering
+     */
+    let currentFilter = "All";
+
+    function renderProjectFilters() {
+      const container = document.getElementById("project-filters");
+      container.innerHTML = PORTFOLIO_DATA.projectCategories.map(cat => `
+        <button type="button" data-category="${cat}"
+                class="filter-tab-btn px-4 py-2 rounded-xl font-mono text-xs font-medium transition-all cursor-pointer ${
+                  cat === currentFilter
+                    ? 'bg-emerald-500 text-slate-950 font-semibold shadow-lg shadow-emerald-500/20'
+                    : 'glass-card text-gray-300 hover:text-white hover:border-white/20'
+                }">
+          ${cat}
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".filter-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.category;
+          renderProjectFilters();
+          renderProjectsGrid(currentFilter);
+        });
+      });
+    }
+
+    function renderProjectsGrid(filter) {
+      const grid = document.getElementById("projects-grid");
+      const filtered = filter === "All"
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(project => `
+        <article data-project-id="${project.id}"
+                 class="project-card glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <!-- Top Category & Impact Pill -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-mono text-xs font-medium">
+                ${project.category}
+              </span>
+              <span class="font-mono text-[11px] text-cyan-400 truncate">
+                ${project.impactMetric}
+              </span>
+            </div>
+
+            <!-- Title & Summary -->
+            <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+              ${project.title}
+            </h3>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              ${project.summary}
+            </p>
+
+            <!-- Mini Node Flow Preview -->
+            <div class="mt-5 p-3 rounded-xl bg-[#090D16]/80 border border-white/[0.06]">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2">n8n Node Pipeline</div>
+              <div class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono text-[11px] text-gray-300">
+                ${project.blueprintNodes.slice(0, 3).map((n, i) => `
+                  <span class="px-2 py-1 rounded bg-white/[0.04] border border-white/[0.08] whitespace-nowrap">
+                    ${n.label.split('\n')[0]}
+                  </span>
+                  ${i < 2 ? '<span class="text-emerald-400">→</span>' : ''}
+                `).join("")}
+                <span class="text-cyan-400">+${project.blueprintNodes.length - 3}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Stack Badges & Inspect Link -->
+          <div class="mt-6 pt-4 border-t border-white/[0.08]">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${project.stack.map(tech => `
+                <span class="px-2 py-0.5 rounded bg-white/[0.04] text-gray-300 font-mono text-[11px]">
+                  ${tech}
+                </span>
+              `).join("")}
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono font-semibold text-emerald-400 group-hover:text-cyan-300 transition-colors">
+              <span>Inspect Architecture &amp; Guardrails</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      lucide.createIcons();
+
+      grid.querySelectorAll(".project-card").forEach(card => {
+        card.addEventListener("click", () => {
+          openCaseStudyModal(card.dataset.projectId);
+        });
+      });
+    }
+
+    /**
+     * Case Study Modal & Fullscreen Workflow Lightbox
+     */
+    let activeModalProject = null;
+
+    function buildBlueprintSVG(project) {
+      const nodes = project.blueprintNodes;
+      const boxWidth = 175;
+      const boxHeight = 68;
+      const gap = 42;
+      const paddingX = 24;
+      const totalWidth = paddingX * 2 + nodes.length * boxWidth + (nodes.length - 1) * gap;
+      const totalHeight = 160;
+
+      const colorMap = {
+        trigger: { stroke: "#10B981", badge: "TRIGGER" },
+        ai: { stroke: "#06B6D4", badge: "LLM / AI" },
+        db: { stroke: "#10B981", badge: "VECTOR / DB" },
+        guard: { stroke: "#F59E0B", badge: "GUARDRAIL" },
+        router: { stroke: "#06B6D4", badge: "ROUTER" },
+        action: { stroke: "#10B981", badge: "ACTION" }
+      };
+
+      let svgContent = `
+        <svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="n8nGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.12)" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" rx="12" fill="#070B14" />
+          <rect width="100%" height="100%" rx="12" fill="url(#n8nGrid)" />
+      `;
+
+      nodes.forEach((node, idx) => {
+        const x = paddingX + idx * (boxWidth + gap);
+        const y = 46;
+        const theme = colorMap[node.type] || colorMap.trigger;
+        const lines = node.label.split("\n");
+
+        // Connector line to next node
+        if (idx < nodes.length - 1) {
+          const lineStartX = x + boxWidth;
+          const lineEndX = x + boxWidth + gap;
+          const midY = y + boxHeight / 2;
+          svgContent += `
+            <line x1="${lineStartX}" y1="${midY}" x2="${lineEndX}" y2="${midY}"
+                  stroke="#10B981" stroke-width="2" stroke-dasharray="4 4" />
+            <circle cx="${lineEndX - 4}" cy="${midY}" r="3.5" fill="#06B6D4" />
+          `;
+        }
+
+        // Node Card
+        svgContent += `
+          <g transform="translate(${x}, ${y})">
+            <rect width="${boxWidth}" height="${boxHeight}" rx="10" fill="#111827" stroke="${theme.stroke}" stroke-width="1.5" />
+            <text x="12" y="18" fill="${theme.stroke}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">
+              ${theme.badge}
+            </text>
+            <text x="12" y="38" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">
+              ${lines[0] || ""}
+            </text>
+            <text x="12" y="54" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="10">
+              ${lines[1] || ""}
+            </text>
+          </g>
+        `;
+      });
+
+      svgContent += `</svg>`;
+      return svgContent;
+    }
+
+    function openCaseStudyModal(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+      activeModalProject = project;
+
+      document.getElementById("modal-category-badge").textContent = project.category;
+      const modalBody = document.getElementById("modal-body");
+
+      modalBody.innerHTML = `
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white">${project.title}</h3>
+          <p class="text-gray-300 mt-2 text-sm sm:text-base">${project.summary}</p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            ${project.stack.map(s => `
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-cyan-300">
+                ${s}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- n8n Workflow Screenshot / Interactive Blueprint Container with Click-to-Zoom -->
+        <div class="rounded-2xl border border-white/10 bg-[#070B14] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs text-gray-400 flex items-center gap-2">
+              <i data-lucide="workflow" class="w-4 h-4 text-emerald-400"></i>
+              <span>n8n Workflow Blueprint (Click to Zoom)</span>
+            </span>
+            <button id="open-lightbox-trigger" type="button"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-emerald-400 border border-white/10 cursor-pointer">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <span>Expand Canvas</span>
+            </button>
+          </div>
+          <div id="blueprint-preview-box" class="overflow-x-auto cursor-zoom-in rounded-xl border border-white/[0.06]">
+            ${buildBlueprintSVG(project)}
+          </div>
+        </div>
+
+        <!-- 2-Column Deep Dive: Challenge & Business Impact -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+            <div class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">01 // The Challenge</div>
+            <p class="text-sm text-gray-300 leading-relaxed">${project.challenge}</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/25">
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-2">04 // Business Impact</div>
+            <p class="text-sm text-gray-200 leading-relaxed">${project.impact}</p>
+          </div>
+        </div>
+
+        <!-- Node-by-Node Architecture -->
+        <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+          <div class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-3">02 // The n8n Architecture (Node-by-Node Flow)</div>
+          <ul class="space-y-2.5">
+            ${project.architecture.map((item, i) => `
+              <li class="flex items-start gap-3 text-sm text-gray-300">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 mt-0.5">0${i + 1}</span>
+                <span>${item}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <!-- Production Safeguards -->
+        <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+          <div class="font-mono text-xs uppercase tracking-wider text-amber-400 mb-3">03 // Production Safeguards &amp; Reliability</div>
+          <ul class="space-y-2">
+            ${project.safeguards.map(guard => `
+              <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-1"></i>
+                <span>${guard}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <!-- Modal Conversion CTA -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08]">
+          <span class="text-xs text-gray-400 font-mono">Want a similar workflow tailored to your stack?</span>
+          <a href="${PORTFOLIO_DATA.profile.whatsappUrl}?text=${encodeURIComponent(`Hi Ibrahim, I saw your "${project.title}" case study and would like to discuss a similar automation.`)}"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110 transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Request Similar Workflow</span>
+          </a>
+        </div>
+      `;
+
+      const modal = document.getElementById("case-study-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+
+      // Bind Lightbox triggers
+      document.getElementById("open-lightbox-trigger").addEventListener("click", openBlueprintLightbox);
+      document.getElementById("blueprint-preview-box").addEventListener("click", openBlueprintLightbox);
+    }
+
+    function openBlueprintLightbox() {
+      if (!activeModalProject) return;
+      const lightbox = document.getElementById("blueprint-lightbox");
+      const content = document.getElementById("lightbox-content");
+      content.innerHTML = `
+        <div class="bg-[#0B101B] border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="font-mono text-xs text-emerald-400 mb-3">${activeModalProject.title} — Full Node Architecture</div>
+          <div class="overflow-x-auto">
+            ${buildBlueprintSVG(activeModalProject)}
+          </div>
+        </div>
+      `;
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+    }
+
+    function initModalAndLightboxEvents() {
+      const modal = document.getElementById("case-study-modal");
+      const lightbox = document.getElementById("blueprint-lightbox");
+
+      document.getElementById("close-modal-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          document.body.style.overflow = "";
+        }
+      });
+
+      document.getElementById("close-lightbox-btn").addEventListener("click", () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add("hidden");
+          lightbox.classList.remove("flex");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!lightbox.classList.contains("hidden")) {
+            lightbox.classList.add("hidden");
+            lightbox.classList.remove("flex");
+          } else if (!modal.classList.contains("hidden")) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+          }
+        }
+      });
+    }
+
+    /**
+     * Interactive ROI / Time-Saved Calculator
+     */
+    function initRoiCalculator() {
+      const hoursSlider = document.getElementById("hours-slider");
+      const rateSlider = document.getElementById("rate-slider");
+
+      function updateRoi() {
+        const weeklyHours = Number(hoursSlider.value);
+        const hourlyRate = Number(rateSlider.value);
+
+        // Assume 80% of repetitive tasks are automated across 4.33 weeks/month
+        const monthlyHoursSaved = Math.round(weeklyHours * 4.33 * 0.8);
+        const monthlySavings = monthlyHoursSaved * hourlyRate;
+        const annualSavings = monthlySavings * 12;
+
+        document.getElementById("hours-value").textContent = `${weeklyHours} hrs/wk`;
+        document.getElementById("rate-value").textContent = `$${hourlyRate} / hr`;
+        document.getElementById("roi-monthly-hours").textContent = `${monthlyHoursSaved.toLocaleString()} hrs`;
+        document.getElementById("roi-monthly-savings").textContent = `$${monthlySavings.toLocaleString()}`;
+        document.getElementById("roi-annual-savings").textContent = `$${annualSavings.toLocaleString()} / yr`;
+
+        const msg = `Hi Ibrahim! Based on your ROI calculator, automating ~${monthlyHoursSaved} hrs/month could save us ~$${monthlySavings.toLocaleString()}/month. Let's discuss an automation audit.`;
+        document.getElementById("roi-whatsapp-cta").href = `${PORTFOLIO_DATA.profile.whatsappUrl}?text=${encodeURIComponent(msg)}`;
+      }
+
+      hoursSlider.addEventListener("input", updateRoi);
+      rateSlider.addEventListener("input", updateRoi);
+      updateRoi();
+    }
+
+    /**
+     * Tech Stack & Capabilities Bento Grid
+     */
+    function renderCapabilities() {
+      const grid = document.getElementById("capabilities-grid");
+      grid.innerHTML = PORTFOLIO_DATA.capabilities.map(cap => `
+        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <h3 class="text-xl font-bold text-white">${cap.title}</h3>
+              <p class="text-sm text-gray-400 mt-1">${cap.subtitle}</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${
+              cap.accent === 'emerald'
+                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                : 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+            }">
+              <i data-lucide="${cap.icon}" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${cap.items.map(skill => `
+              <span class="px-3 py-1.5 rounded-lg bg-[#090D16]/90 border border-white/[0.08] font-mono text-xs text-gray-200">
+                ${skill}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * 3-Step Client Process
+     */
+    function renderProcess() {
+      const grid = document.getElementById("process-grid");
+      grid.innerHTML = PORTFOLIO_DATA.process.map(step => `
+        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+                ${step.step}
+              </span>
+              <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-emerald-400">
+                <i data-lucide="${step.icon}" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">${step.title}</h3>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">${step.description}</p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-xs text-cyan-400 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span>${step.deliverable}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * Direct Contact Cards (with safe clipboard copy for Email)
+     */
+    function renderContactCards() {
+      const container = document.getElementById("contact-cards");
+      container.innerHTML = PORTFOLIO_DATA.contact.map(item => `
+        <a href="${item.href}"
+           ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+           ${item.copyValue ? `data-copy="${item.copyValue}"` : ''}
+           class="contact-card glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center ${
+              item.accent === 'emerald'
+                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                : 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+            }">
+              <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+            </div>
+            <i data-lucide="${item.copyValue ? 'copy' : 'arrow-up-right'}" class="w-4 h-4 text-gray-500 group-hover:text-white transition-colors"></i>
+          </div>
+          <div>
+            <div class="font-mono text-xs text-gray-400 uppercase">${item.platform}</div>
+            <div class="text-sm font-semibold text-white mt-0.5 break-all">${item.handle}</div>
+            <div class="text-xs font-mono text-emerald-400 mt-2">${item.actionLabel}</div>
+          </div>
+        </a>
+      `).join("");
+
+      // Handle clipboard copy cleanly without alert()
+      container.querySelectorAll("[data-copy]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const text = el.dataset.copy;
+          const tempInput = document.createElement("input");
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast(`Copied ${text} to clipboard!`);
+        });
+      });
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = message;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
+
+    /**
+     * Mobile Navigation Drawer
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+        });
+      });
+    }
+
+    /**
+     * Interactive n8n-Inspired Dot-Matrix Canvas in Hero Section
+     */
+    function initDotMatrixCanvas() {
+      const canvas = document.getElementById("dot-matrix-canvas");
+      const heroSection = document.getElementById("hero");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      const spacing = 28;
+      const mouse = { x: -9999, y: -9999 };
+
+      function resizeCanvas() {
+        const rect = heroSection.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+      }
+
+      heroSection.addEventListener("mousemove", (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      heroSection.addEventListener("mouseleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function drawDots() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let x = spacing / 2; x < width; x += spacing) {
+          for (let y = spacing / 2; y < height; y += spacing) {
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxRadius = 150;
+
+            if (dist < maxRadius) {
+              const intensity = 1 - dist / maxRadius;
+              ctx.beginPath();
+              ctx.arc(x, y, 1.3 + intensity * 1.8, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(16, 185, 129, ${0.18 + intensity * 0.55})`;
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+              ctx.fill();
+            }
+          }
+        }
+
+        requestAnimationFrame(drawDots);
+      }
+
+      drawDots();
+    }
+  </script>
+</body>
+</html>
